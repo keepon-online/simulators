@@ -13,6 +13,7 @@ import {
 import { calculateCircuitState } from '@/engine/calculator'
 import { detectFaults } from '@/engine/faultDetector'
 import { getComponentColor } from '@/engine/componentParams'
+import { CIRCUIT_EXAMPLES } from '@/data/examples'
 
 interface CircuitCanvasProps {
   diagram: CircuitDiagram
@@ -228,7 +229,9 @@ export function CircuitCanvas({
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
   const [wiringFrom, setWiringFrom] = useState<{componentId: string, pointId: string, x: number, y: number} | null>(null)
   const [wiringMousePos, setWiringMousePos] = useState<{x: number, y: number} | null>(null)
+  const [showStepsOverlay, setShowStepsOverlay] = useState(false)
   const svgRef = useRef<SVGSVGElement>(null)
+  const currentExample = CIRCUIT_EXAMPLES.find(example => example.diagram.id === diagram.id)
   
   const circuitState = calculateCircuitState(diagram)
   const faults = detectFaults(diagram)
@@ -336,6 +339,10 @@ export function CircuitCanvas({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [diagram, selectedComponentId, onDiagramChange, onSelectComponent])
+
+  useEffect(() => {
+    setShowStepsOverlay(Boolean(currentExample?.steps.length))
+  }, [currentExample?.diagram.id])
   
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault()
@@ -363,7 +370,7 @@ export function CircuitCanvas({
   }, [])
   
   return (
-    <div className="w-full h-full overflow-auto bg-gray-50">
+    <div className="relative w-full h-full overflow-auto bg-gray-50">
       <svg
         ref={svgRef}
         width={CANVAS_WIDTH}
@@ -466,6 +473,35 @@ export function CircuitCanvas({
           )
         })}
       </svg>
+
+      {showStepsOverlay && currentExample && (
+        <section className="absolute right-4 top-4 z-10 w-80 rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
+          <div className="mb-3 flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Wiring Steps</p>
+              <h2 className="mt-1 text-lg font-semibold text-slate-900">{currentExample.name}</h2>
+            </div>
+            <button
+              type="button"
+              aria-label="Close wiring steps"
+              className="rounded-md px-2 py-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              onClick={() => setShowStepsOverlay(false)}
+            >
+              ×
+            </button>
+          </div>
+          <ol className="space-y-2 text-sm text-slate-700">
+            {currentExample.steps.map(step => (
+              <li key={step.step} className="flex gap-3">
+                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+                  {step.step}
+                </span>
+                <span>{step.description}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   )
 }
