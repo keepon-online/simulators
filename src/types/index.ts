@@ -104,12 +104,16 @@ export interface CircuitDiagram {
   updatedAt: string
 }
 
-export interface CircuitExample {
+export interface CircuitExampleWithSteps {
   name: string
   description: string
   diagram: CircuitDiagram
   steps: WiringStep[]
+  teachingLabel: string
+  teachingTag: string
 }
+
+export type CircuitExample = CircuitExampleWithSteps
 
 export type FaultType =
   | 'short_circuit'

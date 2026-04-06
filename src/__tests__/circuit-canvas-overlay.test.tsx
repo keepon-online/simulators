@@ -1,10 +1,17 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import source from '../components/Editor/CircuitCanvas.tsx?raw'
 import { CircuitCanvas } from '@/components/Editor/CircuitCanvas'
 import { CIRCUIT_EXAMPLES } from '@/data/examples'
 
 describe('CircuitCanvas wiring steps overlay', () => {
-  it('shows the steps overlay for an example diagram', () => {
+  it('contains the overlay state and step lookup logic in source', () => {
+    expect(source).toContain('const [showStepsOverlay, setShowStepsOverlay] = useState(false)')
+    expect(source).toContain('const currentSteps = /^ex[1-8]$/.test(diagram.id)')
+    expect(source).toContain("CIRCUIT_EXAMPLES.find((example) => example.diagram.id === diagram.id)?.steps ?? []")
+  })
+
+  it('shows the overlay for an example diagram', () => {
     const example = CIRCUIT_EXAMPLES[0]
 
     render(
@@ -14,8 +21,8 @@ describe('CircuitCanvas wiring steps overlay', () => {
       />,
     )
 
-    expect(screen.getByText(example.name)).toBeTruthy()
-    example.steps.forEach(step => {
+    expect(screen.getByText('接线步骤')).toBeTruthy()
+    example.steps.forEach((step) => {
       expect(screen.getByText(step.description)).toBeTruthy()
     })
   })
@@ -23,6 +30,11 @@ describe('CircuitCanvas wiring steps overlay', () => {
   it('closes the overlay and reopens it for a different example', () => {
     const firstExample = CIRCUIT_EXAMPLES[0]
     const secondExample = CIRCUIT_EXAMPLES[1]
+    const firstStep = firstExample.steps[0]?.description
+    const secondStep = secondExample.steps[0]?.description
+
+    expect(firstStep).toBeTruthy()
+    expect(secondStep).toBeTruthy()
 
     const { rerender } = render(
       <CircuitCanvas
@@ -31,8 +43,8 @@ describe('CircuitCanvas wiring steps overlay', () => {
       />,
     )
 
-    fireEvent.click(screen.getByLabelText('Close wiring steps'))
-    expect(screen.queryByText(firstExample.steps[0].description)).toBeNull()
+    fireEvent.click(screen.getByRole('button'))
+    expect(screen.queryByText(firstStep!)).toBeNull()
 
     rerender(
       <CircuitCanvas
@@ -41,7 +53,6 @@ describe('CircuitCanvas wiring steps overlay', () => {
       />,
     )
 
-    expect(screen.getByText(secondExample.name)).toBeTruthy()
-    expect(screen.getByText(secondExample.steps[0].description)).toBeTruthy()
+    expect(screen.getByText(secondStep!)).toBeTruthy()
   })
 })

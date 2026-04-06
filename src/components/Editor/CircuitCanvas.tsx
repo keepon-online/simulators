@@ -49,7 +49,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
         </g>
       )
       
-    case 'switch':
+    case 'switch': {
       const isOn = state.isOn
       return (
         <g key={component.id} {...commonProps}>
@@ -59,6 +59,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 25} y={y + 42} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
+    }
       
     case 'dual_switch': {
       const isOn1 = state.isOn
@@ -78,7 +79,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
         </g>
       )
     }
-    case 'light':
+    case 'light': {
       const isLit = state.isOn && values && values.current > 0
       return (
         <g key={component.id} {...commonProps}>
@@ -87,6 +88,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 25} y={y + 50} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
+    }
       
     case 'outlet':
       return (
@@ -110,7 +112,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 25} y={y + 55} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
-    case 'circuit_breaker':
+    case 'circuit_breaker': {
       const isTripped = state.tripped
       return (
         <g key={component.id} {...commonProps}>
@@ -120,8 +122,9 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 25} y={y + 45} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
+    }
       
-    case 'fuse':
+    case 'fuse': {
       const isBlown = state.blown
       return (
         <g key={component.id} {...commonProps}>
@@ -130,12 +133,13 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 25} y={y + 35} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
+    }
       
     case 'refrigerator':
     case 'air_conditioner':
     case 'tv':
     case 'washer':
-    case 'water_heater':
+    case 'water_heater': {
       const iconMap: Record<string, string> = {
         refrigerator: '🧊',
         air_conditioner: '❄️',
@@ -150,6 +154,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
           <text x={x + 30} y={y + 65} textAnchor="middle" fill="#6b7280" fontSize={8}>{name}</text>
         </g>
       )
+    }
       
     default:
       return (
@@ -231,7 +236,10 @@ export function CircuitCanvas({
   const [wiringMousePos, setWiringMousePos] = useState<{x: number, y: number} | null>(null)
   const [showStepsOverlay, setShowStepsOverlay] = useState(false)
   const svgRef = useRef<SVGSVGElement>(null)
-  const currentExample = CIRCUIT_EXAMPLES.find(example => example.diagram.id === diagram.id)
+
+  const currentSteps = /^ex[1-8]$/.test(diagram.id)
+    ? (CIRCUIT_EXAMPLES.find((example) => example.diagram.id === diagram.id)?.steps ?? [])
+    : []
   
   const circuitState = calculateCircuitState(diagram)
   const faults = detectFaults(diagram)
@@ -341,8 +349,12 @@ export function CircuitCanvas({
   }, [diagram, selectedComponentId, onDiagramChange, onSelectComponent])
 
   useEffect(() => {
-    setShowStepsOverlay(Boolean(currentExample?.steps.length))
-  }, [currentExample?.diagram.id])
+    if (/^ex[1-8]$/.test(diagram.id)) {
+      setShowStepsOverlay(true)
+      return
+    }
+    setShowStepsOverlay(false)
+  }, [diagram.id])
   
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault()
@@ -474,33 +486,28 @@ export function CircuitCanvas({
         })}
       </svg>
 
-      {showStepsOverlay && currentExample && (
-        <section className="absolute right-4 top-4 z-10 w-80 rounded-xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur">
-          <div className="mb-3 flex items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Wiring Steps</p>
-              <h2 className="mt-1 text-lg font-semibold text-slate-900">{currentExample.name}</h2>
-            </div>
+      {showStepsOverlay && currentSteps.length > 0 && (
+        <div className="absolute right-4 top-4 z-20 w-80 rounded-lg border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur">
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-gray-900">接线步骤</h3>
             <button
               type="button"
-              aria-label="Close wiring steps"
-              className="rounded-md px-2 py-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              aria-label="关闭接线步骤"
+              className="rounded p-1 text-gray-500 transition hover:bg-gray-100 hover:text-gray-700"
               onClick={() => setShowStepsOverlay(false)}
             >
-              ×
+              ✕
             </button>
           </div>
-          <ol className="space-y-2 text-sm text-slate-700">
-            {currentExample.steps.map(step => (
-              <li key={step.step} className="flex gap-3">
-                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
-                  {step.step}
-                </span>
-                <span>{step.description}</span>
+          <ol className="space-y-2 text-sm text-gray-700">
+            {currentSteps.map((item) => (
+              <li key={item.step} className="flex gap-2">
+                <span className="font-semibold text-gray-900">{item.step}.</span>
+                <span>{item.description}</span>
               </li>
             ))}
           </ol>
-        </section>
+        </div>
       )}
     </div>
   )

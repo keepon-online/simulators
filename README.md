@@ -4,7 +4,7 @@
 
 ## 技术栈
 
-- React 18 + TypeScript
+- React 19 + TypeScript
 - Vite (构建工具)
 - Tailwind CSS (样式)
 - Vitest (测试框架)
@@ -17,6 +17,8 @@
 - 负载分析面板
 - LocalStorage 持久化
 - 电流流动动画
+- 标准教学包：内置 8 个家庭接线示例，并提供教学标签与分步说明
+- 接线步骤 Overlay：加载 ex1~ex8 示例时自动展示步骤浮层，支持手动关闭
 
 ## 快速开始
 
@@ -39,8 +41,8 @@ bun test
 ```
 src/
 ├── components/     # React 组件
+├── data/           # 示例电路数据
 ├── engine/        # 电路计算引擎
 ├── types/         # TypeScript 类型定义
-├── utils/         # 工具函数
 └── __tests__/    # 测试文件
 ```
