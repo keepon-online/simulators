@@ -8,88 +8,244 @@ interface ComponentItem {
   tag?: string
 }
 
+function renderPowerIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="14" rx="3.5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+      <rect x="6" y="6" width="12" height="2.4" rx="1.2" fill="#ef4444" />
+      <rect x="8" y="10" width="8" height="4.8" rx="1.8" fill="#ffffff" stroke="#d1d5db" strokeWidth="0.9" />
+      <rect x="9.2" y="11.1" width="1.8" height="2.6" rx="0.9" fill="#fca5a5" />
+      <rect x="13" y="11.1" width="1.8" height="2.6" rx="0.9" fill="#bfdbfe" />
+      <path d="M11.2 12.4h1.6" stroke="#94a3b8" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M10 18.5h4" stroke="#94a3b8" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function renderSwitchIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="4.5" width="14" height="15" rx="3.5" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.2" />
+      <rect x="7" y="6.5" width="10" height="11" rx="2.5" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.9" />
+      <rect x="8.4" y="7.8" width="7.2" height="8.3" rx="2.2" fill="#fefefe" stroke="#cbd5e1" strokeWidth="0.8" />
+      <path d="M9.4 9.4h5.2" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M9.6 14.2h4.8" stroke="#cbd5e1" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function renderDualSwitchIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4.5" y="5" width="15" height="14" rx="3.5" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.2" />
+      <rect x="6.4" y="6.8" width="11.2" height="10.4" rx="2.8" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.9" />
+      <rect x="7.4" y="7.8" width="4.1" height="8" rx="1.8" fill="#fefefe" stroke="#cbd5e1" strokeWidth="0.75" />
+      <rect x="12.5" y="8.4" width="4.1" height="8" rx="1.8" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="0.75" />
+      <line x1="12" y1="8.2" x2="12" y2="15.8" stroke="#e5e7eb" strokeWidth="0.9" />
+    </svg>
+  )
+}
+
+function renderLightIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.2" fill="#fffef5" stroke="#d1d5db" strokeWidth="1.1" />
+      <circle cx="12" cy="12" r="5.1" fill="#fef3c7" stroke="#fcd34d" strokeWidth="0.8" />
+      <circle cx="12" cy="12" r="2.3" fill="#fff7d6" />
+      <path d="M7.6 8.3Q12 6.3 16.4 8.3" fill="none" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function renderTwoPinOutletIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="6" width="14" height="12" rx="3.2" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.1" />
+      <rect x="6.8" y="7.8" width="10.4" height="8.4" rx="2.6" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.8" />
+      <rect x="9.1" y="10" width="1.6" height="4" rx="0.8" fill="#6b7280" />
+      <rect x="13.3" y="10" width="1.6" height="4" rx="0.8" fill="#6b7280" />
+    </svg>
+  )
+}
+
+function renderThreePinOutletIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="4.5" width="14" height="15" rx="3.4" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.1" />
+      <rect x="6.8" y="6.3" width="10.4" height="11.4" rx="2.6" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.8" />
+      <path d="M12 8l-2 2.7h4L12 8z" fill="#9ca3af" />
+      <rect x="9.2" y="11" width="1.6" height="3.7" rx="0.8" fill="#6b7280" />
+      <rect x="13.2" y="11" width="1.6" height="3.7" rx="0.8" fill="#6b7280" />
+    </svg>
+  )
+}
+
+function renderFiveHoleOutletIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="4.5" width="14" height="15" rx="3.4" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.1" />
+      <rect x="6.8" y="6.3" width="10.4" height="11.4" rx="2.6" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.8" />
+      <path d="M12 7.6l-1.8 2.2h3.6L12 7.6z" fill="#9ca3af" />
+      <rect x="8.4" y="9.5" width="1.5" height="2.6" rx="0.75" fill="#9ca3af" />
+      <rect x="14.1" y="9.5" width="1.5" height="2.6" rx="0.75" fill="#9ca3af" />
+      <rect x="8.3" y="12.7" width="1.5" height="3.6" rx="0.75" fill="#6b7280" />
+      <rect x="14.2" y="12.7" width="1.5" height="3.6" rx="0.75" fill="#6b7280" />
+    </svg>
+  )
+}
+
+function renderBreakerIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="7" y="3.5" width="10" height="17" rx="2.6" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.1" />
+      <rect x="7.8" y="4.6" width="8.4" height="2.2" rx="1.1" fill="#e5e7eb" />
+      <rect x="7.8" y="17.2" width="8.4" height="2.2" rx="1.1" fill="#e5e7eb" />
+      <rect x="9.1" y="8.2" width="5.8" height="5.2" rx="1.7" fill="#ffffff" stroke="#d1d5db" strokeWidth="0.8" />
+      <rect x="10.3" y="9" width="3.4" height="2.8" rx="1.1" fill="#94a3b8" />
+      <rect x="10" y="13.8" width="4" height="1.2" rx="0.6" fill="#dbeafe" />
+    </svg>
+  )
+}
+
+function renderFuseIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4.5" y="7" width="15" height="10" rx="3.2" fill="#ffffff" stroke="#d1d5db" strokeWidth="1.1" />
+      <rect x="6.2" y="8.6" width="11.6" height="6.8" rx="2.4" fill="#f8fafc" stroke="#e5e7eb" strokeWidth="0.8" />
+      <rect x="7.8" y="10" width="1.8" height="3.2" rx="0.9" fill="#94a3b8" />
+      <rect x="14.4" y="10" width="1.8" height="3.2" rx="0.9" fill="#94a3b8" />
+      <rect x="10" y="9.8" width="4" height="3.6" rx="1.8" fill="#ffffff" stroke="#cbd5e1" strokeWidth="0.7" />
+      <path d="M10.9 11.6h2.2" stroke="#f59e0b" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M13.2 11.3l0.8 0.6" stroke="#f59e0b" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function renderResistorIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4.5" y="7" width="15" height="10" rx="3" fill="#fffaf0" stroke="#d6c7a8" strokeWidth="1.1" />
+      <rect x="6.5" y="8.8" width="11" height="6.4" rx="2" fill="#f3e8d2" stroke="#d4b483" strokeWidth="0.8" />
+      <rect x="8.2" y="9.5" width="1.2" height="5" rx="0.6" fill="#a16207" />
+      <rect x="10.6" y="9.5" width="1.2" height="5" rx="0.6" fill="#b45309" />
+      <rect x="13" y="9.5" width="1.2" height="5" rx="0.6" fill="#16a34a" />
+      <rect x="15.4" y="9.5" width="1.2" height="5" rx="0.6" fill="#7c3aed" />
+    </svg>
+  )
+}
+
+function renderWireIcon() {
+  return (
+    <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 8h16" stroke="#6b7280" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M4 12h16" stroke="#ef4444" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M4 16h16" stroke="#3b82f6" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function renderApplianceIcon(type: ComponentType) {
+  switch (type) {
+    case 'refrigerator':
+      return (
+        <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="7" y="3" width="10" height="18" rx="2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <line x1="7" y1="12" x2="17" y2="12" stroke="#cbd5e1" strokeWidth="0.9" />
+          <line x1="15.2" y1="7" x2="15.2" y2="10" stroke="#64748b" strokeWidth="1" strokeLinecap="round" />
+          <line x1="15.2" y1="14" x2="15.2" y2="17.5" stroke="#64748b" strokeWidth="1" strokeLinecap="round" />
+        </svg>
+      )
+    case 'air_conditioner':
+      return (
+        <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="6" rx="2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <line x1="6.5" y1="9" x2="17.5" y2="9" stroke="#94a3b8" strokeWidth="0.9" />
+          <path d="M8 15c1 1.2 2 1.6 3 0" stroke="#bfdbfe" strokeWidth="1.1" strokeLinecap="round" />
+          <path d="M13 15c1 1.2 2 1.6 3 0" stroke="#bfdbfe" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+      )
+    case 'tv':
+      return (
+        <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="10" rx="2" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.1" />
+          <rect x="5.8" y="6.8" width="12.4" height="6.4" rx="1" fill="#111827" />
+          <line x1="12" y1="15" x2="12" y2="18" stroke="#94a3b8" strokeWidth="1" />
+          <line x1="9" y1="18.5" x2="15" y2="18.5" stroke="#94a3b8" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+      )
+    case 'washer':
+      return (
+        <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="4" width="14" height="16" rx="2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <circle cx="12" cy="13" r="4.2" fill="#dbeafe" stroke="#94a3b8" strokeWidth="0.9" />
+          <circle cx="12" cy="13" r="2" fill="#93c5fd" />
+          <circle cx="8.7" cy="8" r="0.8" fill="#64748b" />
+          <circle cx="11.7" cy="8" r="0.8" fill="#64748b" />
+        </svg>
+      )
+    case 'water_heater':
+      return (
+        <svg className="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="8" y="3" width="8" height="16" rx="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <path d="M12 8c-1.2 1.2 1.2 2.2 0 3.8" stroke="#f97316" strokeWidth="1.2" strokeLinecap="round" />
+          <line x1="10.2" y1="20.2" x2="13.8" y2="20.2" stroke="#94a3b8" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+      )
+    default:
+      return null
+  }
+}
+
 const basicComponents: ComponentItem[] = [
   {
     type: 'power',
     name: '电源',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" />
-      </svg>
-    ),
+    icon: renderPowerIcon(),
   },
   {
     type: 'switch',
     name: '开关',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
-      </svg>
-    ),
+    icon: renderSwitchIcon(),
   },
   {
     type: 'dual_switch',
     name: '双联双控',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
-        <line x1="4" y1="12" x2="20" y2="12" strokeWidth={1} />
-      </svg>
-    ),
+    icon: renderDualSwitchIcon(),
   },
   {
     type: 'light',
     name: '灯具',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderLightIcon(),
   },
   {
     type: 'outlet',
-    name: '插座',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5a1 1 0 00-1 1v1.128l2.054 2.054a2 2 0 001.416-.944l1.536-1.536a2 2 0 00.942-1.416l-.286-.286z" clipRule="evenodd" />
-      </svg>
-    ),
+    name: '二孔插座',
+    icon: renderTwoPinOutletIcon(),
+  },
+  {
+    type: 'outlet_3pin',
+    name: '三孔插座',
+    icon: renderThreePinOutletIcon(),
   },
   {
     type: 'outlet_5hole',
     name: '五孔插座',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm4 1a1 1 0 100 2 1 1 0 000-2zm6 0a1 1 0 100 2 1 1 0 000-2zm-3 3a1 1 0 100 2 1 1 0 000-2zm-3 3a1 1 0 100 2 1 1 0 000-2zm6 0a1 1 0 100 2 1 1 0 000-2z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderFiveHoleOutletIcon(),
   },
   {
     type: 'circuit_breaker',
     name: '断路器',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    ),
+    icon: renderBreakerIcon(),
   },
   {
     type: 'fuse',
     name: '保险丝',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderFuseIcon(),
   },
   {
     type: 'wire',
     name: '导线',
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    ),
+    icon: renderWireIcon(),
   },
 ]
 
@@ -97,47 +253,35 @@ const applianceComponents: ComponentItem[] = [
   {
     type: 'refrigerator',
     name: '冰箱',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V5zm2 2v6h10V7H5z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderApplianceIcon('refrigerator'),
   },
   {
     type: 'air_conditioner',
     name: '空调',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-      </svg>
-    ),
+    icon: renderApplianceIcon('air_conditioner'),
   },
   {
     type: 'tv',
     name: '电视',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3 1h10v6H5V6zm8 2v2h2V8h-2z" />
-      </svg>
-    ),
+    icon: renderApplianceIcon('tv'),
   },
   {
     type: 'washer',
     name: '洗衣机',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderApplianceIcon('washer'),
   },
   {
     type: 'water_heater',
     name: '热水器',
-    icon: (
-      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-        <path fillRule="evenodd" d="M5.5 17a4.5 4.5 0 01-1.44-8.765 4 4 0 018.302-3.046 3.5 3.5 0 014.504 4.974A3.5 3.5 0 0115.5 17H5.5z" clipRule="evenodd" />
-      </svg>
-    ),
+    icon: renderApplianceIcon('water_heater'),
+  },
+]
+
+const teachingLoadComponents: ComponentItem[] = [
+  {
+    type: 'resistor',
+    name: '电阻',
+    icon: renderResistorIcon(),
   },
 ]
 
@@ -170,8 +314,14 @@ export function Sidebar({ onDragStart }: SidebarProps) {
     {
       title: '插座回路',
       items: basicComponents
-        .filter((item) => ['outlet', 'outlet_5hole'].includes(item.type))
+        .filter((item) => ['outlet', 'outlet_3pin', 'outlet_5hole'].includes(item.type))
         .map((item) => (item.type === 'outlet_5hole' ? { ...item, tag: '30mA' } : item)),
+      hoverClass: 'hover:border-circuit-switch',
+      iconClass: 'text-circuit-switch',
+    },
+    {
+      title: '教学负载',
+      items: teachingLoadComponents,
       hoverClass: 'hover:border-circuit-switch',
       iconClass: 'text-circuit-switch',
     },
@@ -184,31 +334,45 @@ export function Sidebar({ onDragStart }: SidebarProps) {
   ]
 
   return (
-    <aside className="w-56 bg-gray-50 border-r border-gray-200 flex flex-col h-full">
-      <div className="p-3 border-b border-gray-200">
-        <h2 className="font-semibold text-gray-700">元件库</h2>
+    <aside className="w-64 bg-gray-50 border-r border-gray-200 flex flex-col h-full">
+      <div className="p-3.5 border-b border-gray-200">
+        <h2 className="text-sm font-semibold text-gray-800 tracking-wide">元件库</h2>
       </div>
       
       <div className="flex-1 overflow-y-auto">
         {sections.map((section, index) => (
-          <div key={section.title} className={index === 0 ? 'p-3' : 'p-3 pt-0'}>
-            <h3 className="text-xs font-medium text-gray-500 uppercase mb-2">{section.title}</h3>
-            <div className="grid grid-cols-2 gap-2">
+          <div key={section.title} className={index === 0 ? 'p-3.5' : 'p-3.5 pt-0'}>
+            <h3 className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-2.5">{section.title}</h3>
+            <div className="grid grid-cols-2 gap-2.5">
               {section.items.map((item) => (
                 <div
                   key={item.type}
                   draggable
                   onDragStart={(e) => handleDragStart(e, item.type)}
-                  className={`flex flex-col items-center p-2 bg-white rounded-lg border border-gray-200 cursor-move ${section.hoverClass} hover:shadow-sm transition-all`}
+                  className={`flex min-h-24 flex-col items-center justify-center rounded-lg border border-gray-300 bg-white px-2.5 py-2 cursor-move ${section.hoverClass} hover:shadow-sm transition-all`}
                 >
-                  <div className={`${section.iconClass} mb-1`}>{item.icon}</div>
-                  <span className="text-xs text-gray-600 leading-tight text-center">{item.name}</span>
-                  {item.tag ? <span className="text-[10px] text-gray-500 mt-0.5">{item.tag}</span> : null}
+                  <div className={`${section.iconClass} mb-1.5`}>{item.icon}</div>
+                  <span className="text-[13px] font-medium text-gray-700 leading-snug text-center">{item.name}</span>
+                  {item.tag ? <span className="mt-1 rounded bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-gray-600">{item.tag}</span> : null}
                 </div>
               ))}
             </div>
           </div>
         ))}
+
+        <div className="px-3.5 pb-3.5 pt-1">
+          <div className="rounded-lg border border-gray-200 bg-white px-3 py-2.5">
+            <p className="text-[11px] font-semibold text-gray-500">接线提示</p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
+              <span className="rounded bg-red-50 px-1.5 py-0.5 text-red-600">◆L 火线</span>
+              <span className="rounded bg-blue-50 px-1.5 py-0.5 text-blue-600">●N 零线</span>
+              <span className="rounded bg-green-50 px-1.5 py-0.5 text-green-600">■E 地线</span>
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-gray-600">
+              误接线时会提示错因与修复动作，请按“同类端子相连”修正后继续。
+            </p>
+          </div>
+        </div>
       </div>
     </aside>
   )

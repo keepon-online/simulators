@@ -83,6 +83,8 @@ export function getComponentResistance(component: Component): number {
       return params.power ? (HOUSEHOLD_VOLTAGE * HOUSEHOLD_VOLTAGE) / params.power : 806.67
     case 'outlet':
       return Infinity
+    case 'outlet_3pin':
+      return Infinity
     case 'outlet_5hole':
       return Infinity
     case 'resistor':
@@ -110,7 +112,7 @@ export function isComponentConducting(component: Component): boolean {
     case 'switch':
       return state.isOn
     case 'dual_switch':
-      return state.isOn
+      return state.isOn || (state.isOn2 ?? true)
     case 'circuit_breaker':
       return !state.tripped
     case 'fuse':
@@ -118,6 +120,10 @@ export function isComponentConducting(component: Component): boolean {
     default:
       return true
   }
+}
+
+export function hasAnyWireLineType(diagram: CircuitDiagram): boolean {
+  return diagram.wires.some(w => w.lineType !== undefined)
 }
 
 // 构建电路邻接表
@@ -151,22 +157,24 @@ function buildAdjacencyList(diagram: CircuitDiagram, lineTypes?: Set<string>): A
     adjacencyList[comp.id] = []
   })
   
+  const activeLineTypes = (lineTypes && hasAnyWireLineType(diagram)) ? lineTypes : null
+
   diagram.wires.forEach(wire => {
-    if (lineTypes) {
+    if (activeLineTypes) {
       const wt = wire.lineType
-      if (wt && !lineTypes.has(wt)) return
-      if (!wt && !lineTypes.has('L')) return
+      if (wt && !activeLineTypes.has(wt)) return
+      if (!wt && !activeLineTypes.has('L')) return
     }
-    
+
     const fromId = wire.from.componentId
     const toId = wire.to.componentId
-    
+
     if (adjacencyList[fromId] && adjacencyList[toId]) {
       adjacencyList[fromId].push(toId)
       adjacencyList[toId].push(fromId)
     }
   })
-  
+
   return adjacencyList
 }
 

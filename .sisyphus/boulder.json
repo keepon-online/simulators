@@ -1,10 +1,15 @@
 {
-  "active_plan": "C:\\project\\simulators\\.sisyphus\\plans\\ln-labels-new-components.md",
-  "started_at": "2026-02-28T16:58:12.964Z",
+  "active_plan": "/home/top/project/web/simulators/.sisyphus/plans/wiring-example-clarity.md",
+  "started_at": "2026-03-06T05:59:46.135Z",
   "session_ids": [
-    "ses_35b0e3b81ffeHeIN4bsm88aIXl"
+    "ses_342e862a6ffee31USYYlvw923X"
   ],
-  "plan_name": "ln-labels-new-components",
+  "plan_name": "wiring-example-clarity",
   "agent": "atlas",
-  "worktree_path": "C:\\project\\simulators"
+  "status": {
+    "completed": 24,
+    "total": 24,
+    "remaining": 0,
+    "updated_at": "2026-03-06T14:34:13+08:00"
+  }
 }

@@ -166,7 +166,7 @@ export function detectOpenCircuit(
     }
   }
   
-  const loadTypes = ['light', 'outlet', 'resistor', 'refrigerator', 'air_conditioner', 'tv', 'washer', 'water_heater']
+  const loadTypes = ['light', 'outlet', 'outlet_3pin', 'resistor', 'refrigerator', 'air_conditioner', 'tv', 'washer', 'water_heater']
   if (loadTypes.includes(component.type)) {
     const hasConnection = diagram.wires.some(
       w => w.from.componentId === component.id || w.to.componentId === component.id
@@ -190,7 +190,7 @@ export function detectNeutralOpen(
   diagram: CircuitDiagram,
   component: Component
 ): FaultDetection | null {
-  const loadTypes = ['light', 'outlet', 'outlet_5hole', 'resistor',
+  const loadTypes = ['light', 'outlet', 'outlet_3pin', 'outlet_5hole', 'resistor',
     'refrigerator', 'air_conditioner', 'tv', 'washer', 'water_heater']
   if (!loadTypes.includes(component.type)) return null
 
@@ -212,6 +212,42 @@ export function detectNeutralOpen(
     message: `元件 ${component.name} 零线(N)未接通，电路回路不完整`,
     severity: 'warning',
   }
+}
+
+// 检测接地故障：E 端子接到 L 火线上
+export function detectGroundFault(
+  diagram: CircuitDiagram,
+  component: Component
+): FaultDetection | null {
+  const ePort = component.connections.find(c => {
+    const label = (c.label ?? '').toUpperCase()
+    return label === 'E' || label === 'PE'
+  })
+  if (!ePort) return null
+
+  const connectedWires = diagram.wires.filter(w =>
+    (w.from.componentId === component.id && w.from.pointId === ePort.id) ||
+    (w.to.componentId === component.id && w.to.pointId === ePort.id)
+  )
+  if (connectedWires.length === 0) return null
+
+  for (const wire of connectedWires) {
+    const otherEnd = wire.from.componentId === component.id ? wire.to : wire.from
+    const otherComp = diagram.components.find(c => c.id === otherEnd.componentId)
+    if (!otherComp) continue
+    const otherPort = otherComp.connections.find(c => c.id === otherEnd.pointId)
+    const otherLabel = (otherPort?.label ?? '').toUpperCase()
+    if (otherLabel.startsWith('L')) {
+      return {
+        type: 'ground_fault',
+        componentId: component.id,
+        message: `元件 ${component.name} 的地线(E)错误连接到火线(L)，存在严重漏电风险`,
+        severity: 'critical',
+      }
+    }
+  }
+
+  return null
 }
 
 // 主故障检测函数
@@ -245,6 +281,11 @@ export function detectFaults(diagram: CircuitDiagram): FaultDetection[] {
     const neutralOpen = detectNeutralOpen(diagram, component)
     if (neutralOpen) {
       faults.push(withFaultMeta(neutralOpen))
+    }
+
+    const groundFault = detectGroundFault(diagram, component)
+    if (groundFault) {
+      faults.push(withFaultMeta(groundFault))
     }
   })
   

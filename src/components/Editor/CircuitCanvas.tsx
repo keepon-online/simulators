@@ -15,6 +15,19 @@ import { detectFaults } from '@/engine/faultDetector'
 import { getComponentColor } from '@/engine/componentParams'
 import { CIRCUIT_EXAMPLES } from '@/data/examples'
 import { applyWireUndo, pushWireUndoEntry } from '@/engine/wireUndo'
+import {
+  renderPowerPanel,
+  renderWallSwitchPanel,
+  renderDualSwitchPanel,
+  renderBreakerPanel,
+  renderFusePanel,
+  renderCeilingLightPanel,
+  renderFiveHoleOutletPanel,
+  renderTwoPinOutletPanel,
+  renderThreePinOutletPanel,
+  renderAppliancePanel,
+  renderResistorPanel,
+} from './CircuitPanels'
 
 interface CircuitCanvasProps {
   diagram: CircuitDiagram
@@ -26,8 +39,6 @@ interface CircuitCanvasProps {
 const CANVAS_WIDTH = 1200
 const CANVAS_HEIGHT = 800
 const GRID_SIZE = 20
-const COMPONENT_LABEL_FONT_SIZE = 9
-const COMPONENT_LABEL_COLOR = '#4b5563'
 const SELECTED_STROKE_COLOR = '#2563eb'
 const SELECTED_STROKE_WIDTH = 2.5
 
@@ -73,56 +84,6 @@ function buildMiswireFeedback(fromLabel?: string, toLabel?: string) {
   return `错因：端子类型不匹配（${fromLabel ?? '?'} → ${toLabel ?? '?'}）。修复动作：请改接到同类型端子（例如 L→L、N→N、E→E）后再尝试。`
 }
 
-function renderApplianceIcon(type: ComponentType, x: number, y: number) {
-  switch (type) {
-    case 'refrigerator':
-      return (
-        <g>
-          <rect x={x + 20} y={y + 8} width={20} height={30} rx={2} fill="white" opacity={0.95} />
-          <line x1={x + 20} y1={y + 22} x2={x + 40} y2={y + 22} stroke="#9ca3af" strokeWidth={1} />
-          <line x1={x + 38} y1={y + 14} x2={x + 38} y2={y + 18} stroke="#6b7280" strokeWidth={1.2} />
-          <line x1={x + 38} y1={y + 26} x2={x + 38} y2={y + 31} stroke="#6b7280" strokeWidth={1.2} />
-        </g>
-      )
-    case 'air_conditioner':
-      return (
-        <g>
-          <rect x={x + 14} y={y + 10} width={32} height={10} rx={2} fill="white" opacity={0.95} />
-          <line x1={x + 18} y1={y + 15} x2={x + 42} y2={y + 15} stroke="#9ca3af" strokeWidth={1} />
-          <path d={`M${x + 20} ${y + 24} Q${x + 24} ${y + 28} ${x + 28} ${y + 24}`} fill="none" stroke="#e0f2fe" strokeWidth={1.5} />
-          <path d={`M${x + 32} ${y + 24} Q${x + 36} ${y + 28} ${x + 40} ${y + 24}`} fill="none" stroke="#e0f2fe" strokeWidth={1.5} />
-        </g>
-      )
-    case 'tv':
-      return (
-        <g>
-          <rect x={x + 14} y={y + 10} width={32} height={20} rx={2} fill="white" opacity={0.95} />
-          <rect x={x + 17} y={y + 13} width={26} height={14} rx={1} fill="#bfdbfe" />
-          <line x1={x + 28} y1={y + 30} x2={x + 32} y2={y + 34} stroke="white" strokeWidth={1.5} />
-          <line x1={x + 28} y1={y + 30} x2={x + 24} y2={y + 34} stroke="white" strokeWidth={1.5} />
-        </g>
-      )
-    case 'washer':
-      return (
-        <g>
-          <rect x={x + 16} y={y + 8} width={28} height={28} rx={2} fill="white" opacity={0.95} />
-          <circle cx={x + 30} cy={y + 24} r={7} fill="#bfdbfe" />
-          <circle cx={x + 30} cy={y + 24} r={3} fill="#93c5fd" />
-          <circle cx={x + 22} cy={y + 14} r={1.2} fill="#6b7280" />
-          <circle cx={x + 26} cy={y + 14} r={1.2} fill="#6b7280" />
-        </g>
-      )
-    case 'water_heater':
-      return (
-        <g>
-          <rect x={x + 20} y={y + 8} width={20} height={28} rx={8} fill="white" opacity={0.95} />
-          <path d={`M${x + 30} ${y + 15} C${x + 26} ${y + 20}, ${x + 34} ${y + 24}, ${x + 30} ${y + 29}`} fill="none" stroke="#f97316" strokeWidth={1.8} />
-        </g>
-      )
-    default:
-      return null
-  }
-}
 
 // 渲染单个元件
 function renderComponent(component: Component, isSelected: boolean, values?: { current: number; power: number }) {
@@ -142,8 +103,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
     case 'power':
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={60} height={40} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <text x={x + 30} y={y + 25} textAnchor="middle" fill="white" fontSize={10}>⚡ {name}</text>
+          {renderPowerPanel(x, y, name, isSelected)}
         </g>
       )
       
@@ -151,10 +111,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
       const isOn = state.isOn
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={50} height={30} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <line x1={x + 10} y1={y + 15} x2={x + 25} y2={y + 15} stroke="white" strokeWidth={2} />
-          <line x1={x + 25} y1={y + 15} x2={x + 40} y2={isOn ? y + 25 : y + 5} stroke="white" strokeWidth={2} />
-          <text x={x + 25} y={y + 42} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderWallSwitchPanel(x, y, name, isOn, isSelected)}
         </g>
       )
     }
@@ -164,16 +121,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
       const isOn2 = state.isOn2 !== undefined ? state.isOn2 : true
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={60} height={40} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          {/* 第1组开关 */}
-          <line x1={x + 10} y1={y + 10} x2={x + 25} y2={y + 10} stroke="white" strokeWidth={2} />
-          <line x1={x + 25} y1={y + 10} x2={x + 50} y2={isOn1 ? y + 18 : y + 2} stroke="white" strokeWidth={2} />
-          {/* 分隔线 */}
-          <line x1={x + 5} y1={y + 20} x2={x + 55} y2={y + 20} stroke="white" strokeWidth={0.5} opacity={0.5} />
-          {/* 第2组开关 */}
-          <line x1={x + 10} y1={y + 30} x2={x + 25} y2={y + 30} stroke="white" strokeWidth={2} />
-          <line x1={x + 25} y1={y + 30} x2={x + 50} y2={isOn2 ? y + 38 : y + 22} stroke="white" strokeWidth={2} />
-          <text x={x + 30} y={y + 55} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderDualSwitchPanel(x, y, name, isOn1, isOn2, isSelected)}
         </g>
       )
     }
@@ -181,9 +129,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
       const isLit = state.isOn && values && values.current > 0
       return (
         <g key={component.id} {...commonProps}>
-          <path d={`M${x + 10} ${y + 40} L${x + 10} ${y} L${x + 40} ${y} L${x + 40} ${y + 40} Z`} fill={isLit ? '#fef08a' : '#374151'} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <path d={`M${x + 25} ${y - 10} L${x + 10} ${y} M${x + 25} ${y - 10} L${x + 40} ${y}`} stroke="#f59e0b" strokeWidth={2} fill="none" />
-          <text x={x + 25} y={y + 50} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderCeilingLightPanel(x, y, name, Boolean(isLit), isSelected)}
         </g>
       )
     }
@@ -191,47 +137,46 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
     case 'outlet':
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={50} height={30} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <circle cx={x + 15} cy={y + 15} r={4} fill="white" />
-          <circle cx={x + 35}cy={y + 15} r={4} fill="white" />
-          <text x={x + 25} y={y + 45} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderTwoPinOutletPanel(x, y, name, isSelected)}
         </g>
       )
       
     case 'outlet_5hole':
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={50} height={40} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          {/* 三孔：上方一个圆（E/地线） */}
-          <circle cx={x + 25} cy={y + 12} r={3} fill="white" />
-          {/* 两孔：下方两个竖线（L/N） */}
-          <line x1={x + 15} y1={y + 24} x2={x + 15} y2={y + 32} stroke="white" strokeWidth={2} />
-          <line x1={x + 35} y1={y + 24} x2={x + 35} y2={y + 32} stroke="white" strokeWidth={2} />
-          <text x={x + 25} y={y + 55} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderFiveHoleOutletPanel(x, y, name, isSelected)}
+        </g>
+      )
+    case 'outlet_3pin':
+      return (
+        <g key={component.id} {...commonProps}>
+          {renderThreePinOutletPanel(x, y, name, isSelected)}
         </g>
       )
     case 'circuit_breaker': {
-      const isTripped = state.tripped
+      const isTripped = state.tripped ?? false
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={50} height={30} fill={isTripped ? '#dc2626' : color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <rect x={x + 15} y={y + 8} width={20} height={14} fill="white" rx={2} />
-          <text x={x + 25} y={y + 20} textAnchor="middle" fill="black" fontSize={10}>{state.tripped ? '⚡' : ''}</text>
-          <text x={x + 25} y={y + 45} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderBreakerPanel(x, y, name, isTripped, isSelected)}
         </g>
       )
     }
       
     case 'fuse': {
-      const isBlown = state.blown
+      const isBlown = state.blown ?? false
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={50} height={20} fill={isBlown ? '#dc2626' : color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          <line x1={x + 15} y1={y + 10} x2={x + 35} y2={y + 10} stroke="white" strokeWidth={2} />
-          <text x={x + 25} y={y + 35} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderFusePanel(x, y, name, isBlown, isSelected)}
         </g>
       )
     }
+
+    case 'resistor':
+      return (
+        <g key={component.id} {...commonProps}>
+          {renderResistorPanel(x, y, name, isSelected)}
+        </g>
+      )
       
     case 'refrigerator':
     case 'air_conditioner':
@@ -240,9 +185,7 @@ function renderComponent(component: Component, isSelected: boolean, values?: { c
     case 'water_heater': {
       return (
         <g key={component.id} {...commonProps}>
-          <rect x={x} y={y} width={60} height={50} fill={color} rx={4} stroke={selectionStroke} strokeWidth={selectionStrokeWidth} />
-          {renderApplianceIcon(type, x, y)}
-          <text x={x + 30} y={y + 65} textAnchor="middle" fill={COMPONENT_LABEL_COLOR} fontSize={COMPONENT_LABEL_FONT_SIZE}>{name}</text>
+          {renderAppliancePanel(type, x, y, name, isSelected)}
         </g>
       )
     }

@@ -20,6 +20,9 @@ export const BASIC_COMPONENT_PARAMS: Record<string, ComponentParams> = {
   outlet: {
     voltage: HOUSEHOLD_VOLTAGE,
   },
+  outlet_3pin: {
+    voltage: HOUSEHOLD_VOLTAGE,
+  },
   circuit_breaker: {
     voltage: HOUSEHOLD_VOLTAGE,
     maxCurrent: 20, // 20A 断路器
@@ -91,7 +94,7 @@ export function getComponentDisplayName(type: ComponentType): string {
     power: '电源 (220V)',
     switch: '开关',
     light: '灯具 (60W)',
-    outlet: '插座',
+    outlet: '二孔插座',
     circuit_breaker: '断路器 (20A)',
     fuse: '保险丝 (10A)',
     wire: '导线',
@@ -102,6 +105,7 @@ export function getComponentDisplayName(type: ComponentType): string {
     washer: '洗衣机 (1000W)',
     water_heater: '热水器 (2000W)',
     outlet_5hole: '五孔插座',
+    outlet_3pin: '三孔插座',
     dual_switch: '双联双控开关',
   }
   return names[type] || type
@@ -124,6 +128,7 @@ export function getComponentColor(type: ComponentType): string {
     washer: '#84cc16',   // 柠檬绿
     water_heater: '#ef4444', // 红色
     outlet_5hole: '#10b981',  // 绿色
+    outlet_3pin: '#10b981',   // 绿色
     dual_switch: '#3b82f6',   // 蓝色
   }
   return colors[type] || '#6b7280'

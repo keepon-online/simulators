@@ -164,6 +164,16 @@ describe('outlet_5hole connections', () => {
   })
 })
 
+describe('outlet_3pin connections', () => {
+  it('should have 3 connection points with correct labels', () => {
+    const connections = createDefaultConnections('outlet_3pin')
+    expect(connections).toHaveLength(3)
+    expect(connections[0].label).toBe('L')
+    expect(connections[1].label).toBe('N')
+    expect(connections[2].label).toBe('E')
+  })
+})
+
 describe('dual_switch connections', () => {
   it('should have 4 connection points with correct labels', () => {
     const connections = createDefaultConnections('dual_switch')

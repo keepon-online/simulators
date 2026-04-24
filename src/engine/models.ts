@@ -101,6 +101,13 @@ export function createDefaultConnections(type: ComponentType): ConnectionPoint[]
         createConnectionPoint(50, 20, 'N'),
         createConnectionPoint(25, 0, 'E'),
       ]
+    case 'outlet_3pin':
+      // 三孔插座：L, N, E（地线）
+      return [
+        createConnectionPoint(0, 20, 'L'),
+        createConnectionPoint(50, 20, 'N'),
+        createConnectionPoint(25, 0, 'E'),
+      ]
     case 'dual_switch':
       // 双联开关：4个连接点，两组L1/L2
       return [

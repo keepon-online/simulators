@@ -49,10 +49,10 @@ Metis consultation 超时，但根据收集的信息已经足够生成完整计�
 - `src/components/Editor/CircuitCanvas.tsx` - 添加 overlay UI 组件和显示/关闭逻辑
 
 ### Definition of Done
-- [ ] `bun run build` 成功
-- [ ] `bun test` 通过
-- [ ] 加载示例时 overlay 自动显示
-- [ ] 点击 × 按钮可以关闭 overlay
+- [x] `bun run build` 成功
+- [x] `bun test` 通过
+- [x] 加载示例时 overlay 自动显示
+- [x] 点击 × 按钮可以关闭 overlay
 
 ### Must Have
 - 8 个示例都有对应的 steps 数据
@@ -124,7 +124,7 @@ Max Concurrent: 2 (Wave 1)
 
 ## TODOs
 
-- [ ] 1. 扩展类型定义（添加 WiringStep 和 CircuitExampleWithSteps）
+- [x] 1. 扩展类型定义（添加 WiringStep 和 CircuitExampleWithSteps）
 
   **What to do**:
   - 在 `src/types/index.ts` 中添加 `WiringStep` 接口定义
@@ -211,7 +211,7 @@ Max Concurrent: 2 (Wave 1)
   - Files: `src/types/index.ts`
   - Pre-commit: `bun test`
 
-- [ ] 2. 添加 8 个示例的 steps 数据
+- [x] 2. 添加 8 个示例的 steps 数据
 
   **What to do**:
   - 为每个示例添加 `steps` 数组，包含 3-5 个接线步骤说明
@@ -307,7 +307,7 @@ Max Concurrent: 2 (Wave 1)
   - Files: `src/data/examples.ts`
   - Pre-commit: `bun test`
 
-- [ ] 3. 在 CircuitCanvas 添加 overlay UI 组件
+- [x] 3. 在 CircuitCanvas 添加 overlay UI 组件
 
   **What to do**:
   - 在 `CircuitCanvas.tsx` 中添加 `showStepsOverlay` state
@@ -413,19 +413,19 @@ Max Concurrent: 2 (Wave 1)
 
 > 4 review tasks run in PARALLEL. ALL must APPROVE.
 
-- [ ] F1. **TypeScript 类型检查** — `quick`
+- [x] F1. **TypeScript 类型检查** — `quick`
   Run `bun run build` and check for TypeScript errors.
   Output: Build [PASS/FAIL] | Errors [N]
 
-- [ ] F2. **构建验证** — `quick`
+- [x] F2. **构建验证** — `quick`
   Run `bun run build` and verify build completes without errors.
   Output: Build [SUCCESS/FAILURE]
 
-- [ ] F3. **测试验证** — `quick`
+- [x] F3. **测试验证** — `quick`
   Run `bun test` and verify all tests pass.
   Output: Tests [N pass/N fail] | VERDICT
 
-- [ ] F4. **手动 QA** — `unspecified-high`
+- [x] F4. **手动 QA** — `unspecified-high`
   Start dev server, load all 8 examples, verify overlay displays correctly and can be closed.
   Save screenshots to `.sisyphus/evidence/final-qa/`.
   Output: Examples [N/N] | Overlay [PASS/FAIL] | VERDICT
@@ -449,8 +449,8 @@ bun run build    # Expected: Build success
 ```
 
 ### Final Checklist
-- [ ] 8 个示例都有 steps 数据
-- [ ] Overlay 显示在画布右上角
-- [ ] Overlay 可以手动关闭
-- [ ] 所有测试通过
-- [ ] 构建成功
+- [x] 8 个示例都有 steps 数据
+- [x] Overlay 显示在画布右上角
+- [x] Overlay 可以手动关闭
+- [x] 所有测试通过
+- [x] 构建成功

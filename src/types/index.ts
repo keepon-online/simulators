@@ -4,6 +4,7 @@ export type ComponentType =
   | 'switch'       // 开关
   | 'light'        // 灯具
   | 'outlet'       // 插座
+  | 'outlet_3pin'  // 三孔插座
   | 'circuit_breaker' // 断路器
   | 'fuse'         // 保险丝
   | 'wire'         // 导线
@@ -30,6 +31,7 @@ export type BasicComponentType =
   | 'switch'
   | 'light'
   | 'outlet'
+  | 'outlet_3pin'
   | 'circuit_breaker'
   | 'fuse'
   | 'wire'

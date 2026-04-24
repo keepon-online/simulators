@@ -5,6 +5,7 @@ import type { CircuitDiagram } from '@/types'
 import { createCircuitDiagram } from '@/engine/models'
 import { calculateCircuitState } from '@/engine/calculator'
 import { detectFaults } from '@/engine/faultDetector'
+import { buildFaultGuidance } from '@/engine/faultGuidance'
 import { exportCircuitToStorageJSON, importCircuitFromStorageJSON } from '@/engine/parser'
 import { CIRCUIT_EXAMPLES } from '@/data/examples'
 
@@ -62,12 +63,32 @@ function formatLoadWarningMessage(warnings: string[]): string {
   return `电路已加载（有警告）：${detail}`
 }
 
+function formatFaultStatusMessage(faults: ReturnType<typeof detectFaults>, diagram: CircuitDiagram): string {
+  if (faults.length === 0) {
+    return '就绪'
+  }
+
+  const topFault = faults[0]
+  const componentName = topFault.componentId
+    ? diagram.components.find(c => c.id === topFault.componentId)?.name ?? '未知元件'
+    : '总电路'
+
+  const levelPrefix = topFault.severity === 'critical'
+    ? '🚨 严重故障'
+    : topFault.severity === 'error'
+      ? '⚠️ 故障'
+      : '⚡ 警告'
+
+  return `${levelPrefix} [${componentName}] ${topFault.message}`
+}
+
 function App() {
   const [diagram, setDiagram] = useState<CircuitDiagram>(createCircuitDiagram('我的电路'))
   const [selectedComponentId, setSelectedComponentId] = useState<string | null>(null)
   const [toast, setToast] = useState<ToastState | null>(null)
   const [isToastPaused, setIsToastPaused] = useState(false)
   const [isToastClosing, setIsToastClosing] = useState(false)
+  const [showFaultWhy, setShowFaultWhy] = useState(false)
 
   const dismissToast = () => {
     if (!toast || isToastClosing) {
@@ -113,9 +134,30 @@ function App() {
       window.clearTimeout(timeoutId)
     }
   }, [toast, isToastClosing])
-  
+
   const circuitState = calculateCircuitState(diagram)
   const faults = detectFaults(diagram)
+  const topFault = faults[0]
+  const faultGuidance = buildFaultGuidance(faults, diagram)
+  const primaryFaultGuidance = faultGuidance.primary
+  const primaryFaultKey = topFault
+    ? `${topFault.severity}:${topFault.type}:${topFault.componentId ?? 'circuit'}:${topFault.message}`
+    : ''
+
+  useEffect(() => {
+    if (faults.length === 0 && showFaultWhy) {
+      const rafId = window.requestAnimationFrame(() => setShowFaultWhy(false))
+      return () => window.cancelAnimationFrame(rafId)
+    }
+  }, [faults.length, showFaultWhy])
+
+  useEffect(() => {
+    if (!primaryFaultKey) {
+      return
+    }
+
+    setShowFaultWhy(true)
+  }, [primaryFaultKey])
   
   const handleSave = () => {
     try {
@@ -162,11 +204,7 @@ function App() {
 
   const getStatusMessage = () => {
     if (faults.length > 0) {
-      const criticalFaults = faults.filter(f => f.severity === 'critical')
-      const errorFaults = faults.filter(f => f.severity === 'error')
-      if (criticalFaults.length > 0) return '⚠️ 严重故障'
-      if (errorFaults.length > 0) return '⚠️ 存在故障'
-      return '⚡ 警告'
+      return formatFaultStatusMessage(faults, diagram)
     }
     if (circuitState.totalCurrent > 0) {
       return `运行中 - ${circuitState.totalCurrent.toFixed(2)}A / ${circuitState.totalPower.toFixed(0)}W`
@@ -197,6 +235,48 @@ function App() {
           onSelectComponent={setSelectedComponentId}
         />
       </Layout>
+
+      {primaryFaultGuidance ? (
+        <div className="pointer-events-none fixed bottom-14 left-4 z-20 max-w-md">
+          <div className="pointer-events-auto rounded-lg border border-amber-300 bg-amber-50/95 p-3 shadow-md backdrop-blur-sm">
+            <p className="text-sm font-semibold text-amber-950">{primaryFaultGuidance.title}</p>
+
+            <button
+              type="button"
+              className="mt-2 text-sm font-medium text-amber-900 underline underline-offset-2 hover:text-amber-700"
+              onClick={() => setShowFaultWhy(prev => !prev)}
+              aria-expanded={showFaultWhy}
+            >
+              {showFaultWhy ? '收起排查步骤' : '展开排查步骤'}
+            </button>
+
+            {showFaultWhy ? (
+              <div className="mt-2 space-y-2 text-sm text-amber-950">
+                {primaryFaultGuidance.steps.map(step => (
+                  <div key={step.title}>
+                    <p className="font-semibold">{step.title}</p>
+                    <p className="mt-0.5 leading-snug">{step.content}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {faultGuidance.secondary.length > 0 ? (
+              <div className="mt-3 border-t border-amber-200 pt-3 text-sm text-amber-950">
+                <p className="font-semibold">其他待处理故障</p>
+                <ul className="mt-2 space-y-2">
+                  {faultGuidance.secondary.map(item => (
+                    <li key={item.title} className="space-y-1">
+                      <p className="font-medium">{item.title}</p>
+                      <p className="leading-snug">{item.nextAction}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {toast ? (
         <Toast
